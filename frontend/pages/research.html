@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research workspace — Stock Analyzer</title>
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div data-header></div>
+  <section class="banner"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Research</div>
+    <h1>Your Research Workspace</h1>
+    <div class="crumbs">Messages, data and files you give the system — interpreted, labelled and kept private.</div>
+  </div></section>
+  <main class="container" style="margin-top:28px">
+    <div class="grid g2">
+      <div>
+        <div class="card accent"><h3>Send a message or data to interpret</h3>
+          <div class="field" style="position:relative"><label for="co">Company (optional)</label><input id="co" placeholder="NSE:POLYCAB, US:MSFT…" autocomplete="off"></div>
+          <div class="field"><label for="msg">Message</label><textarea id="msg" rows="6" maxlength="20000" placeholder="e.g. Channel checks suggest 20% volume growth next year; management guided EBITDA margin of 13-14%."></textarea></div>
+          <div class="actions-bar"><button class="btn btn-outline btn-sm" type="button" data-interpret>Interpret only</button><button class="btn btn-primary btn-sm" type="button" data-save>Save note</button></div>
+          <div data-out></div>
+        </div>
+        <div class="card"><h3>Upload a file</h3>
+          <div class="row"><input type="file" id="file" accept=".pdf,.docx,.xlsx,.xlsm,.csv,.txt,.md,.html,.htm"><button class="btn btn-primary btn-sm" style="flex:0 0 auto" type="button" data-upload>Upload</button></div>
+          <p class="small muted">Linked to the company above if set. Stored outside the web root under an opaque name.</p><div data-upload-out></div></div>
+      </div>
+      <div class="card"><h3>Ask across your research</h3>
+        <div class="chat"><div class="chat-log" data-log><div class="msg bot">Pick a company above for focused answers, or ask across everything you've saved.</div></div>
+          <form class="chat-form" data-chat><input data-q maxlength="4000" placeholder="Ask a question…"><button class="btn btn-primary" type="submit">Ask</button></form></div></div>
+    </div>
+    <div class="card"><div class="card-head"><h3>Everything you've added</h3>
+      <select data-kind style="width:auto"><option value="">All</option><option value="note">Notes</option><option value="upload">Uploads</option><option value="assumption_set">Assumption sets</option></select></div>
+      <div data-items class="small muted">Loading…</div></div>
+  </main>
+  <div data-footer></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/research.js"></script>
+</body>
+</html>

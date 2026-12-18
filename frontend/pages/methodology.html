@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology — Stock Analyzer</title>
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div data-header></div>
+  <section class="banner"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Methodology</div>
+    <h1>How The Analysis Works</h1>
+    <div class="crumbs">The AI explains, retrieves, compares and challenges evidence. Deterministic models calculate statements, forecasts and valuations.</div>
+  </div></section>
+  <main class="container" style="margin-top:28px">
+    <div class="card accent" id="lenses"><h2>Philosophy lenses</h2>
+      <p class="muted">Analytical frameworks inspired by each investor's published approach — not endorsements and not claims about what they would conclude. Every criterion is explicit, scored 0–100, weighted and tagged with its evidence type.</p>
+      <div class="grid g2">
+        <div><h3>Peter Lynch — growth at a reasonable price</h3><ul class="small"><li>Classifies the company: fast grower, stalwart, slow grower, cyclical, turnaround, asset play</li><li>PEG (P/E ÷ EPS growth) and (EPS growth + dividend yield) ÷ P/E</li><li>Earnings consistency, debt/equity, inventories vs sales</li><li>Institutional under-ownership, insider (promoter) buying, cash cushion</li></ul></div>
+        <div><h3>Basant Maheshwari — scalable earnings growth</h3><ul class="small"><li>Profit growth ≥ 20–25% and revenue scalability</li><li>Latest-quarter momentum and operating leverage (margin trend)</li><li>ROE, growth-adjusted P/E, runway (size vs opportunity)</li><li>Sector tailwinds, low leverage, management quality; caution on PSUs/commodities</li></ul></div>
+        <div><h3>Aswath Damodaran — intrinsic value</h3><ul class="small"><li>FCFF DCF (residual income for banks) with CAPM cost of capital, industry betas and country risk premium</li><li>Reverse DCF: growth implied by the market price</li><li>Monte Carlo probability that value exceeds price; terminal-value reliance</li><li>Return on capital vs cost of capital; earnings yield vs risk-free</li></ul></div>
+        <div><h3>Philip Fisher — 15 points</h3><ul class="small"><li>Sales runway, R&amp;D / reinvestment, margins and their direction</li><li>Labour and executive relations from disclosures, accounting controls, ROCE as competitive-edge proxy</li><li>Dilution, long-range outlook, integrity (governance events)</li><li>Qualitative points (sales organisation, candour) are flagged for your scuttlebutt</li></ul></div>
+      </div>
+    </div>
+    <div class="card" id="sources"><h2>Data sources &amp; ingestion policy</h2>
+      <table><thead><tr><th>Priority</th><th class="wrap">Source</th><th class="wrap">Used for</th></tr></thead><tbody>
+        <tr><td>1 · official</td><td class="wrap">NSE (equity master list, latest prices, deals and insider filings), SEC EDGAR (XBRL company facts, filings), BSE announcements (via Screener's public page), earnings-call transcripts</td><td class="wrap">identity, US statements, disclosures, management commentary</td></tr>
+        <tr><td>2 · research platforms</td><td class="wrap">Screener.in company pages, Tijori Finance overview, forensics and price chart, StockAnalysis (US prices)</td><td class="wrap">India statements, ratios, shareholding, catalysts, forensic checks, prices</td></tr>
+        <tr><td>3 · news &amp; community</td><td class="wrap">Publisher RSS feeds (ET, Mint, Business Standard, Moneycontrol), ValuePickr forum threads</td><td class="wrap">sentiment, leads for verification</td></tr>
+        <tr><td>4 · you</td><td class="wrap">Notes, uploads, assumption sets</td><td class="wrap">clearly labelled hypotheses and revised scenarios</td></tr>
+      </tbody></table>
+      <p class="small muted" style="margin-top:10px">The fetcher honours robots.txt (including wildcard rules), rate-limits each host, sends no credentials and never retries around 401/403 responses. Sources whose robots.txt disallows automated access (e.g. Google News search, Yahoo Finance, Screener's search API) are not used. Every response is stored with URL, retrieval time and SHA-256 content hash.</p>
+    </div>
+    <div class="card" id="models"><h2>Forecasting, validation &amp; ranking</h2>
+      <ul class="small">
+        <li><b>Growth ensemble:</b> historical CAGR, mean reversion, Holt damped trend and recent momentum, weighted by inverse error in a walk-forward backtest (each year predicted only from earlier data). A pooled LightGBM panel model joins once enough company-years are collected.</li>
+        <li><b>Driver model:</b> revenue → EBITDA margin path (operating leverage) → D&amp;A → EBIT → interest/other income → tax → PAT → EPS (with dilution) → cash flow, capex, working capital, ROCE/ROE. Bear/base/bull scenarios plus an 80% interval from backtest error.</li>
+        <li><b>Valuation:</b> 10-year FCFF DCF (5 explicit + 5 fade), terminal growth capped at the risk-free rate, sensitivity grids, 4,000-run Monte Carlo, reverse DCF and relative multiples.</li>
+        <li><b>Ranking:</b> business quality 20%, management 15%, future growth 20%, financial strength 15%, valuation 15%, sentiment 10%, risk 5% (adjustable). Hard warnings (e.g. auditor resignation, heavy pledging, negative 5-year operating cash flow, extreme leverage, poor data) exclude a company instead of being averaged away. Picks are limited to two per sector and pairwise return correlation ≤ 0.8; weights come from a capped mean-variance optimiser.</li>
+        <li><b>Data quality:</b> balance-sheet identity, PAT reconciliation, quarterly-to-annual consistency, share-count continuity, completeness, freshness and cross-source conflicts are checked on every run and shown in the Data tab.</li>
+      </ul>
+      <div class="alert warn">Minimum risk and maximum growth compete. A five-stock basket is concentrated and does not guarantee low risk or returns. This is personal research software, not investment advice.</div>
+    </div>
+  </main>
+  <div data-footer></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/static-page.js"></script>
+</body>
+</html>

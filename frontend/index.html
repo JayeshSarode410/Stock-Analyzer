@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Analyzer — research terminal</title>
+  <meta name="description" content="Personal equity research: four investment-philosophy lenses, five-year forecasts, valuation, risk and top-five shortlisting for Indian and US stocks.">
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div data-header></div>
+
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">India + US equity research</span>
+      <h1>Financial Intelligence To Help Your Research Grow</h1>
+      <p class="lead">Analyse any listed company through the lenses of Peter Lynch, Basant Maheshwari, Aswath Damodaran and Philip Fisher — with five-year forecasts, intrinsic value, risks and evidence you can trace.</p>
+      <form class="searchbox" data-search-form autocomplete="off">
+        <input type="search" placeholder="Search a company or ticker — e.g. Polycab, TCS, AAPL" aria-label="Company search" data-search>
+        <button class="btn btn-primary" type="submit">Analyse</button>
+      </form>
+      <div class="hero-chips">
+        <button type="button" data-quick="NSE:POLYCAB">Polycab</button>
+        <button type="button" data-quick="NSE:TCS">TCS</button>
+        <button type="button" data-quick="NSE:HDFCBANK">HDFC Bank</button>
+        <button type="button" data-quick="NSE:DIXON">Dixon</button>
+        <button type="button" data-quick="US:MSFT">Microsoft</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="features">
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Peter Lynch</h3><p>Growth at a reasonable price: PEG, earnings consistency, category (fast grower, stalwart…), debt.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg></div>
+        <h3>Basant Maheshwari</h3><p>Scalable earnings growth, emerging leaders, sector tailwinds and operating leverage.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>Aswath Damodaran</h3><p>Narrative to numbers: DCF, cost of capital, reverse DCF, Monte Carlo and sensitivity.</p>
+      </div>
+      <div class="feature">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6"/><path d="M17 11l2 2 4-4"/></svg></div>
+        <h3>Philip Fisher</h3><p>Management quality, innovation, margins, integrity — the 15 points with documented evidence.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" data-signed-in-only>
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Your work</span><h2>Recent Analyses</h2></div>
+        <a class="btn btn-outline btn-sm" href="/pages/rankings.html">Pick top 5 from a list</a>
+      </div>
+      <div class="grid g4" data-recent><div class="empty">Loading…</div></div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container split">
+      <div class="framed"><img src="/assets/images/research-desk.svg" alt="Dashboard preview" style="width:100%;border-radius:16px;box-shadow:var(--shadow-lg)"></div>
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Transform Scattered Data Into a Traceable Thesis</h2>
+        <p class="muted">Financial statements, exchange filings, research-platform data and investor discussions are collected from permitted public sources, normalised with provenance and checked for consistency. Deterministic models produce forecasts and valuations; the AI only explains, compares and challenges the evidence.</p>
+        <ul class="list">
+          <li>✔ Five-year bear / base / bull forecasts of revenue, margins, profit and EPS, with walk-forward backtests</li>
+          <li>✔ DCF, reverse DCF, Monte Carlo, PEG and EV/EBITDA — reproducible from stored assumptions</li>
+          <li>✔ Business &amp; management quality, risk register and catalysts — every claim tagged fact / third-party / model</li>
+          <li>✔ Add your own notes, files and assumptions — kept separate and versioned</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b>4</b><span>philosophy lenses</span></div>
+          <div class="stat"><b>7</b><span>ranking factors</span></div>
+          <div class="stat"><b>2</b><span>markets (IN, US)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Modules</span><h2>Explore What We Offer</h2></div>
+        <p>Everything runs on your machine against public data; your research stays private to your account.</p>
+      </div>
+      <div class="services">
+        <div class="service"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div><div><h4>Five-year forecasting</h4><p>Revenue, EBITDA, PAT, EPS and cash flow scenarios with prediction intervals.</p></div></div>
+        <div class="service"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><h4>Valuation</h4><p>Intrinsic value range, margin of safety and what the price already implies.</p></div></div>
+        <div class="service"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div><div><h4>Risk &amp; opportunity register</h4><p>Balance sheet, cash flow, governance, valuation and macro risks with monitoring triggers.</p></div></div>
+        <div class="service"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 01-10 0z"/><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"/></svg></div><div><h4>Top-5 shortlist</h4><p>Rank a list of stocks for concentrated research with risk gates and diversification checks.</p></div></div>
+        <div class="service"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div><h4>Evidence-grounded chat</h4><p>Ask questions across filings, transcripts, community posts and your uploads — with citations.</p></div></div>
+        <div class="service"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg></div><div><h4>Your research, your assumptions</h4><p>Notes, files and assumption sets are interpreted, labelled and compared against the baseline.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-signed-in-only>
+    <div class="container">
+      <div class="section-head"><div><span class="eyebrow">Tracking</span><h2>Watchlists</h2></div>
+        <button class="btn btn-outline btn-sm" type="button" data-new-wl>New watchlist</button></div>
+      <div class="grid g3" data-watchlists></div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2>General Questions</h2>
+        <div class="faq">
+          <details open><summary>Where does the data come from?</summary><p>Official sources first (NSE equity list, SEC EDGAR, exchange announcements), then research platforms (Screener.in, Tijori Finance) and community/news (ValuePickr, publisher RSS feeds). The app honours robots.txt and never bypasses logins, paywalls or bot protection.</p></details>
+          <details><summary>Is this investment advice?</summary><p>No. It is a personal research tool. Scores prioritise what to research; they are not predictions or recommendations to buy or sell.</p></details>
+          <details><summary>Does the AI make up numbers?</summary><p>No. All figures come from deterministic models over source data. When an LLM is configured it only writes narrative constrained to those results and cites retrieved evidence.</p></details>
+          <details><summary>Can I add my own views?</summary><p>Yes — notes, uploads and assumption sets are labelled as yours, interpreted into hypotheses, and run as a separate revised scenario so the baseline is never overwritten.</p></details>
+        </div>
+      </div>
+      <div class="framed"><div class="card" style="padding:30px">
+        <h3>Start with a list</h3>
+        <p class="muted">Paste tickers you're considering and get a ranked shortlist of five for high-conviction research — showing growth, downside and concentration trade-offs.</p>
+        <a class="btn btn-primary" href="/pages/rankings.html">Open Top-5 picker</a>
+      </div></div>
+    </div>
+  </section>
+
+  <div data-footer></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/home.js"></script>
+</body>
+</html>

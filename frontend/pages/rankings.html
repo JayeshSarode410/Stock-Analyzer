@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top-5 picker — Stock Analyzer</title>
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div data-header></div>
+  <section class="banner"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Top-5 picker</div>
+    <h1>Top Five For Concentrated Research</h1>
+    <div class="crumbs">Every company is analysed with the same data cutoff and scoring rules, then gated for hard warnings, diversified and weighted.</div>
+  </div></section>
+
+  <main class="container" style="margin-top:28px">
+    <div class="grid g2">
+      <div class="card accent">
+        <h3>Your universe</h3>
+        <div class="field"><label for="tickers">Tickers or names — up to 1,000 (comma / new line). Use NSE:SYMBOL for India and US:TICKER for US.</label>
+          <textarea id="tickers" rows="6" placeholder="NSE:POLYCAB, NSE:KEI, NSE:DIXON, NSE:TCS, NSE:HDFCBANK, NSE:PERSISTENT, NSE:APARINDS"></textarea></div>
+        <div class="row">
+          <div class="hidden" data-wl-box><label for="wl">Load a watchlist</label><select id="wl"><option value="">Choose a saved watchlist</option></select></div>
+          <div><label for="csv">Or upload a CSV (first column)</label><input id="csv" type="file" accept=".csv,.txt"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div><label for="topn">Shortlist size (how many to pick, 1–50)</label><input id="topn" type="number" min="1" max="50" value="5"></div>
+          <div><label class="check" style="margin-top:28px"><input type="checkbox" id="refresh"> Re-fetch data (ignore 12h cache)</label></div>
+        </div>
+        <div class="actions-bar"><button class="btn btn-primary" type="button" data-run>Rank &amp; pick</button></div>
+        <p class="small" data-count style="margin-top:10px"></p>
+        <p class="small muted" style="margin-top:6px">Large lists run in two stages: every company is screened on its financial statements (one polite request each), then the best are given the full analysis. Data is cached, so re-runs are much faster.</p>
+      </div>
+      <div class="card">
+        <h3>Factor weights</h3>
+        <p class="small muted">Blueprint defaults. They are starting points, not validated predictive coefficients — adjust to your philosophy.</p>
+        <div data-weights></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-reset>Reset to defaults</button>
+      </div>
+    </div>
+    <div data-progress></div>
+    <div data-results></div>
+    <div class="card"><h3>Previous rankings</h3><div data-history class="small muted">Loading…</div></div>
+  </main>
+
+  <div data-footer></div>
+  <script src="/vendor/chart.umd.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/charts.js"></script>
+  <script src="/vendor/pptxgen.bundle.js"></script>
+  <script src="/assets/js/calls.js"></script>
+  <script src="/assets/js/dossier.js"></script>
+  <script src="/assets/js/deck.js"></script>
+  <script src="/assets/js/rankings.js"></script>
+</body>
+</html>

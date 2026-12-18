@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AI engine (FastAPI :8010)",
+      "type": "shell",
+      "command": "${workspaceFolder}/ai-engine/.venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "main:app", "--app-dir", "ai-engine", "--host", "127.0.0.1", "--port", "8010"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "app" },
+      "problemMatcher": {
+        "owner": "uvicorn",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegins": true, "beginsPattern": "Started server process|Waiting for application startup", "endsPattern": "Uvicorn running on" }
+      }
+    },
+    {
+      "label": "Gateway + website (Node :3000)",
+      "type": "shell",
+      "command": "node",
+      "args": ["backend-node/src/server.js"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "app" },
+      "problemMatcher": {
+        "owner": "node",
+        "pattern": { "regexp": "^__never_matches__$" },
+        "background": { "activeBegins": true, "beginsPattern": ".", "endsPattern": "\\[gateway\\] http://localhost" }
+      }
+    },
+    {
+      "label": "Start app",
+      "dependsOn": ["AI engine (FastAPI :8010)", "Gateway + website (Node :3000)"],
+      "dependsOrder": "parallel",
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Run tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/ai-engine/.venv/Scripts/python.exe",
+      "args": ["-m", "pytest", "tests", "-q"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install dependencies",
+      "type": "shell",
+      "command": "${workspaceFolder}/ai-engine/.venv/Scripts/python.exe -m pip install -r ai-engine/requirements.txt; cd backend-node; npm install",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ]
+}

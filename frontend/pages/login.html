@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Stock Analyzer</title>
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <div data-header></div>
+  <div class="auth-wrap">
+    <div class="auth-side">
+      <span class="eyebrow">Personal research terminal</span>
+      <h2>Get Expert-Grade Analysis And Start Researching Smarter</h2>
+      <p>Your notes, uploads, assumption sets and rankings are private to your account. Sessions use short-lived tokens with rotating refresh cookies.</p>
+      <img src="/assets/images/research-desk.svg" alt="" style="max-width:460px;margin-top:20px;border-radius:14px;opacity:.95">
+    </div>
+    <div class="auth-form">
+      <div class="card">
+        <h2 class="auth-title" data-title>Sign in</h2>
+        <div class="seg hidden" data-seg><button type="button" class="active" data-mode="login">Sign in</button><button type="button" data-mode="register">Create account</button></div>
+        <form data-auth-form>
+          <div class="field hidden" data-name-field><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="80"></div>
+          <div class="field" data-email-field><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field" data-pw-field><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="10">
+            <small class="muted hidden" data-pw-hint>At least 10 characters.</small></div>
+          <div class="field hidden" data-pw2-field><label for="password2">Repeat the password</label><input id="password2" type="password" autocomplete="new-password" minlength="10"></div>
+          <div class="alert bad hidden" data-err></div>
+          <button class="btn btn-primary" style="width:100%" type="submit" data-submit>Sign in</button>
+          <div class="auth-links"><button type="button" data-forgot>Forgot your password?</button><button type="button" class="hidden" data-back>Back to sign in</button><span class="muted small hidden" data-no-signup></span></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>

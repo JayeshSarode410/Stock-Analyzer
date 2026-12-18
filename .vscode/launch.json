@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug AI engine (FastAPI)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["main:app", "--app-dir", "ai-engine", "--host", "127.0.0.1", "--port", "8010"],
+      "python": "${workspaceFolder}/ai-engine/.venv/Scripts/python.exe",
+      "cwd": "${workspaceFolder}",
+      "justMyCode": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug gateway (Node)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend-node/src/server.js",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Open website",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000",
+      "webRoot": "${workspaceFolder}/frontend"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full stack (debug)",
+      "configurations": ["Debug AI engine (FastAPI)", "Debug gateway (Node)"],
+      "stopAll": true
+    }
+  ]
+}

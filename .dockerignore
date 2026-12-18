@@ -1,0 +1,16 @@
+# keep keys, saved data and local installs out of the images
+**/.env
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.tmp
+ai-engine/data
+backend-node/data
+backend
+tests
+docs
+sample-decks
+.git
+.vscode
+.claude

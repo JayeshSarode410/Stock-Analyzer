@@ -1,0 +1,32 @@
+{
+  "name": "equity-intelligence-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stock Analyzer - Node.js/Express application & API gateway (auth, users, watchlists, jobs, orchestration)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "secrets": "node scripts/secrets.js",
+    "seed:user": "node scripts/create-user.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.6",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "lightweight-charts": "^4.2.1",
+    "mongodb": "^7.10.1",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.6.7",
+    "pptxgenjs": "^4.0.1"
+  }
+}

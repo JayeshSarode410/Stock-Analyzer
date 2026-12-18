@@ -1,0 +1,7 @@
+# Caddy gets a free HTTPS certificate for DOMAIN, renews it by itself and sends http:// visitors to https://.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy gateway:3000 {
+		flush_interval -1
+	}
+}

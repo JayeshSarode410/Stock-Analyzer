@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://equity-intelligence.local/schemas/agent_output.json",
+  "title": "Agent output contract",
+  "description": "Structured output every analysis agent (lens, analyst, committee) returns. Numbers come from deterministic models; text must reference facts.",
+  "type": "object",
+  "required": ["company_id", "agent", "as_of", "conclusion", "facts", "assumptions", "risks", "confidence", "limitations"],
+  "properties": {
+    "company_id": {"type": "string", "pattern": "^(NSE|US):[A-Z0-9&.\\-]+$"},
+    "agent": {"type": "string", "enum": ["lynch", "basant", "damodaran", "fisher", "financial", "sentiment", "risk", "committee", "valuation"]},
+    "as_of": {"type": "string", "format": "date"},
+    "score": {"type": ["number", "null"], "minimum": 0, "maximum": 100},
+    "verdict": {"type": "string"},
+    "conclusion": {"type": "string"},
+    "criteria": {"type": "array", "items": {"type": "object", "required": ["criterion", "weight", "evidence_type"],
+      "properties": {"criterion": {"type": "string"}, "value": {}, "score": {"type": ["number", "null"]}, "weight": {"type": "number"},
+        "evidence": {"type": "string"}, "evidence_type": {"enum": ["documented_fact", "third_party", "model_inference", "user"]}}}},
+    "facts": {"type": "array", "items": {"type": "object", "required": ["claim"], "properties": {"claim": {"type": "string"}, "source_id": {"type": "string"}, "page": {"type": ["integer", "null"]}, "evidence_type": {"type": "string"}}}},
+    "assumptions": {"type": "array", "items": {"type": "object", "required": ["name", "value"], "properties": {"name": {"type": "string"}, "value": {}}}},
+    "risks": {"type": "array", "items": {"type": "object", "properties": {"risk": {"type": "string"}, "severity": {"enum": ["high", "medium", "low"]}}}},
+    "confidence": {"enum": ["low", "medium", "high"]},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

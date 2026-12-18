@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Promises vs Results — Stock Analyzer</title>
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-mode="execution">
+  <div data-header></div>
+  <section class="banner"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Promises vs Results</div>
+    <h1>Does Management Deliver What It Promised?</h1>
+    <div class="crumbs">Every guidance number and dated promise from the last six earnings calls, checked against reported results and later calls, for every stock you enter.</div>
+  </div></section>
+
+  <main class="container" style="margin-top:28px">
+    <div class="grid g2">
+      <div class="card accent">
+        <h3>Stocks to analyse</h3>
+        <div class="field"><label for="tickers">NSE symbols or company names, one per line (or comma-separated) — up to 1,000</label>
+          <textarea id="tickers" rows="7" placeholder="DIXON&#10;POLYCAB&#10;Page Industries Ltd.&#10;TVS Motor Company Ltd."></textarea></div>
+        <div class="row">
+          <div class="hidden" data-wl-box><label for="wl">Load a watchlist</label><select id="wl"><option value="">Choose a saved watchlist</option></select></div>
+          <div><label for="csv">Or upload a CSV (Symbol / ISIN / Company Name column)</label><input id="csv" type="file" accept=".csv,.txt"></div>
+        </div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="llm"> Add an AI summary of each company's latest call and AI-checked verdicts on its promises (local model, about 25 s per company)</label>
+        <label class="check" style="margin-top:6px"><input type="checkbox" id="refresh"> Re-fetch company data (ignore the 24 h cache)</label>
+        <div class="actions-bar"><button class="btn btn-primary" type="button" data-run>Check promises vs results</button></div>
+        <p class="small" data-count style="margin-top:10px"></p>
+      </div>
+      <div class="card">
+        <h3>How the check works</h3>
+        <ul class="small">
+          <li><b>Numeric guidance</b> (revenue / profit growth, EBITDA margin, working-capital days, debt-free) is compared with the reported figures for the target year: <i>delivered, partly, missed</i>, or <i>on track / behind</i> while the year is running</li>
+          <li><b>Dated promises</b> (a plant by Q3, a launch this year) are matched with what management said on later calls: <i>delivered</i>, or <i>delayed</i> when it was restated with a later date</li>
+          <li><b>Guidance revisions</b> (raised or cut for the same year) are listed</li>
+          <li><b>Outlook vs later quarterly results</b>: guidance and statements such as "margins will improve next quarter" or "demand should recover in H2" are compared with every quarter reported after the call (YoY revenue / profit growth, EBITDA margin) — giving a credibility score and whether management tends to over- or under-promise</li>
+          <li>The result is an <b>execution score</b> (0–100) per company; companies are ranked by it</li>
+        </ul>
+        <p class="small muted">Indian companies only: transcripts are the ones companies file with BSE (linked from Screener). Banks and smaller companies that don't hold calls show "no transcripts". Not investment advice.</p>
+      </div>
+    </div>
+    <div data-progress></div>
+    <div data-results></div>
+    <div class="card"><h3>Previous reports</h3><div data-history class="small muted">Loading…</div></div>
+  </main>
+
+  <div data-footer></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/calls.js"></script>
+  <script src="/assets/js/calls-page.js"></script>
+</body>
+</html>

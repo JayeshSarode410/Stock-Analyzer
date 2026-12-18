@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Management Commentary — Stock Analyzer</title>
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-mode="calls">
+  <div data-header></div>
+  <section class="banner"><div class="container">
+    <div class="crumbs"><a href="/">Home</a> / Management Commentary</div>
+    <h1>Management Commentary</h1>
+    <div class="crumbs">What management said on its last six quarterly calls, for every stock you enter: tone, topics, guidance, promises and what analysts pressed on.</div>
+  </div></section>
+
+  <main class="container" style="margin-top:28px">
+    <div class="grid g2">
+      <div class="card accent">
+        <h3>Stocks to analyse</h3>
+        <div class="field"><label for="tickers">NSE symbols or company names, one per line (or comma-separated) — up to 1,000</label>
+          <textarea id="tickers" rows="7" placeholder="DIXON&#10;POLYCAB&#10;Page Industries Ltd.&#10;TVS Motor Company Ltd."></textarea></div>
+        <div class="row">
+          <div class="hidden" data-wl-box><label for="wl">Load a watchlist</label><select id="wl"><option value="">Choose a saved watchlist</option></select></div>
+          <div><label for="csv">Or upload a CSV (Symbol / ISIN / Company Name column)</label><input id="csv" type="file" accept=".csv,.txt"></div>
+        </div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="llm"> Add an AI summary of each company's latest call and AI-checked verdicts on its promises (local model, about 25 s per company)</label>
+        <label class="check" style="margin-top:6px"><input type="checkbox" id="refresh"> Re-fetch company data (ignore the 24 h cache)</label>
+        <div class="actions-bar"><button class="btn btn-primary" type="button" data-run>Analyse earnings calls</button></div>
+        <p class="small" data-count style="margin-top:10px"></p>
+      </div>
+      <div class="card">
+        <h3>What you get for each stock</h3>
+        <ul class="small">
+          <li><b>Tone</b> of management's remarks on the latest call, and whether it is improving or deteriorating over six quarters</li>
+          <li><b>Topics</b> management talked about more or less than the previous call, and what analysts pressed on</li>
+          <li><b>Highlights and concerns</b> quoted from the call, and every <b>guidance</b> statement with its target year</li>
+          <li><b>Promises</b> with a date (plants, launches, JVs, approvals), quarter by quarter</li>
+          <li>Optional <b>AI summary</b> of the latest call (positives, concerns, guidance)</li>
+        </ul>
+        <p class="small muted">Indian companies only: transcripts are the ones companies file with BSE (linked from Screener). Banks and smaller companies that don't hold calls show "no transcripts". Not investment advice.</p>
+      </div>
+    </div>
+    <div data-progress></div>
+    <div data-results></div>
+    <div class="card"><h3>Previous reports</h3><div data-history class="small muted">Loading…</div></div>
+  </main>
+
+  <div data-footer></div>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/calls.js"></script>
+  <script src="/assets/js/calls-page.js"></script>
+</body>
+</html>

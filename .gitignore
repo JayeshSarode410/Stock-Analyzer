@@ -1,0 +1,12 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+ai-engine/data/
+backend-node/data/
+.pytest_cache/
+tests/.data/
+backend/data/
+*.tmp
+.claude/

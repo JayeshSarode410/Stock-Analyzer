@@ -1,0 +1,62 @@
+# Public site: Caddy (HTTPS), Node gateway (+ website), FastAPI engine, Celery worker, MongoDB and Redis.
+# Only Caddy is reachable from outside; the other services talk to each other on a private network.
+#
+# 1) Point your domain's DNS at this server and open ports 80 and 443.
+# 2) cd backend-node && npm run secrets -- --url https://your-domain
+# 3) DOMAIN=your-domain docker compose up --build -d      (PowerShell: $env:DOMAIN="your-domain"; docker compose up --build -d)
+# 4) docker compose logs gateway                          shows the one-time link for the administrator account
+services:
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN to your site address, for example stocks.example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [gateway]
+    restart: unless-stopped
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo-data:/data/db]
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  ai-engine:
+    build: { context: ., dockerfile: ai-engine/Dockerfile }
+    env_file: ai-engine/.env
+    environment:
+      APP_ENV: production
+      MONGODB_URI: mongodb://mongo:27017
+      REDIS_URL: redis://redis:6379/0
+    volumes: [engine-data:/srv/ai-engine/data]
+    depends_on: [mongo, redis]
+    restart: unless-stopped
+  worker:
+    build: { context: ., dockerfile: ai-engine/Dockerfile }
+    command: celery -A workers.celery_app worker --loglevel=info --concurrency=2
+    working_dir: /srv
+    env_file: ai-engine/.env
+    environment:
+      APP_ENV: production
+      MONGODB_URI: mongodb://mongo:27017
+      REDIS_URL: redis://redis:6379/0
+    volumes: [engine-data:/srv/ai-engine/data]
+    depends_on: [mongo, redis]
+    restart: unless-stopped
+  gateway:
+    build: { context: ., dockerfile: backend-node/Dockerfile }
+    env_file: backend-node/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      AI_ENGINE_URL: http://ai-engine:8000
+      NODE_ENV: production
+      PUBLIC_URL: https://${DOMAIN}
+      TRUST_PROXY: uniquelocal
+    depends_on: [ai-engine, mongo]
+    restart: unless-stopped
+volumes:
+  mongo-data:
+  engine-data:
+  caddy-data:

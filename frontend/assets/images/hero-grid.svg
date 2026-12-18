@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="g" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#ffffff" stroke-opacity=".06"/>
+    </pattern>
+    <linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#f5a524" stop-opacity="0"/><stop offset=".5" stop-color="#f5a524" stop-opacity=".55"/><stop offset="1" stop-color="#f5a524" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5a524" stop-opacity=".18"/><stop offset="1" stop-color="#f5a524" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#g)"/>
+  <path d="M0 560 L120 520 L220 540 L330 470 L440 490 L560 400 L680 430 L800 350 L910 380 L1030 290 L1150 310 L1270 220 L1390 250 L1500 170 L1600 150 L1600 700 L0 700Z" fill="url(#f)"/>
+  <path d="M0 560 L120 520 L220 540 L330 470 L440 490 L560 400 L680 430 L800 350 L910 380 L1030 290 L1150 310 L1270 220 L1390 250 L1500 170 L1600 150" fill="none" stroke="url(#a)" stroke-width="3"/>
+  <path d="M0 610 L140 600 L260 580 L380 590 L500 540 L640 560 L760 500 L880 520 L1000 470 L1120 480 L1240 420 L1380 440 L1600 380" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2" stroke-dasharray="6 8"/>
+  <g fill="#ffffff" fill-opacity=".07">
+    <rect x="1180" y="430" width="26" height="140" rx="3"/><rect x="1220" y="390" width="26" height="180" rx="3"/><rect x="1260" y="350" width="26" height="220" rx="3"/><rect x="1300" y="300" width="26" height="270" rx="3"/><rect x="1340" y="260" width="26" height="310" rx="3"/>
+  </g>
+</svg>
