@@ -7,10 +7,8 @@
 **/*.tmp
 ai-engine/data
 backend-node/data
-backend
 tests
 docs
-sample-decks
 .git
 .vscode
 .claude
